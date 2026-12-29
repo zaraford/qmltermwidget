@@ -3521,6 +3521,20 @@ void TerminalDisplay::copyClipboard()
     QApplication::clipboard()->setText(text);
 }
 
+bool TerminalDisplay::copyAndClearSelection()
+{
+    if (!_screenWindow)
+        return false;
+
+    const QString text = _screenWindow->selectedText(_preserveLineBreaks);
+    if (text.isEmpty())
+        return false;
+
+    QApplication::clipboard()->setText(text);
+    _screenWindow->clearSelection();
+    return true;
+}
+
 void TerminalDisplay::pasteClipboard()
 {
   emitSelection(false,false);

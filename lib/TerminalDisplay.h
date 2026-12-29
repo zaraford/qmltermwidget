@@ -550,6 +550,9 @@ public slots:
 
     /** Copies the selected text to the clipboard. */
     void copyClipboard();
+
+    /** Copy and clear a nonempty selection. False leaves Ctrl+C to the PTY. */
+    bool copyAndClearSelection();
     /**
      * Pastes the content of the clipboard into the
      * display.
